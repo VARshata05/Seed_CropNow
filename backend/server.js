@@ -37,15 +37,17 @@ app.use((err, req, res, next) => {
 
 const PORT = process.env.PORT || 5000;
 
-mongoose.connect(process.env.MONGO_URI)
-  .then(() => {
-    console.log('MongoDB connected');
-    server.listen(PORT, () => console.log(`SEED Backend running on port ${PORT}`));
-  })
-  .catch(err => {
-    console.error('MongoDB connection failed:', err.message);
-    // run without DB for demo
-    server.listen(PORT, () => console.log(`SEED Backend running on port ${PORT} (no DB)`));
-  });
+if (require.main === module) {
+  mongoose.connect(process.env.MONGO_URI)
+    .then(() => {
+      console.log('MongoDB connected');
+      server.listen(PORT, () => console.log(`SEED Backend running on port ${PORT}`));
+    })
+    .catch(err => {
+      console.error('MongoDB connection failed:', err.message);
+      // run without DB for demo
+      server.listen(PORT, () => console.log(`SEED Backend running on port ${PORT} (no DB)`));
+    });
+}
 
-module.exports = { io };
+module.exports = { app, server, io };

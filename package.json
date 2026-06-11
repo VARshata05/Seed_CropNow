@@ -1,0 +1,24 @@
+{
+  "name": "seed",
+  "version": "1.0.0",
+  "description": "Underground plant health monitoring platform for agricultural fields.",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "prepare": "husky"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/VARshata05/Seed_CropNow.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "bugs": {
+    "url": "https://github.com/VARshata05/Seed_CropNow/issues"
+  },
+  "homepage": "https://github.com/VARshata05/Seed_CropNow#readme",
+  "devDependencies": {
+    "husky": "^9.1.7"
+  }
+}
